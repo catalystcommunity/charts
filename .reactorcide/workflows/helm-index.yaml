@@ -9,6 +9,7 @@ on:
 paths:
   include:
     - "*.tgz"
+    - ".reactorcide/**"
 jobs:
   helm-index:
     job_file: helm-index.yaml

@@ -2,11 +2,10 @@ name: helm-index
 description: "Run helm repo index when .tgz chart packages change on main"
 job:
   image: containers.catalystsquad.com/public/reactorcide/runnerbase:latest
-  command: "python3 /job/src/.reactorcide/scripts/helm_index.py"
+  command: "python3 /job/ci/.reactorcide/scripts/helm_index.py"
   timeout: 60
   priority: 10
   disable_run_local: true
 environment:
-  GITHUB_PAT: "${secret:catalystcommunity/ci:githubpat}"
-  CHARTS_REPO: "catalystcommunity/charts"
+  VCSSTAR_GIT_TOKEN: "${secret:catalystcommunity/charts/release:git}"
   CHARTS_PAGES_URL: "https://catalystcommunity.github.io/charts"

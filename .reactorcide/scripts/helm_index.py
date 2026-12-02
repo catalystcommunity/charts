@@ -5,12 +5,10 @@ This script is invoked by runnerlib after source checkout. It mirrors the
 structure of reactorcide/jobs/scripts/deploy_k8s.py.
 """
 import hashlib
-import json
+import argparse
 import os
 import platform
 import shutil
-import socket
-import struct
 import subprocess
 import sys
 import tarfile
@@ -19,7 +17,7 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-_SECRET_VALUES = set()
+REPO_URL = "https://vcsstar.catalystsquad.com/catalystcommunity/charts.git"
 
 HELM_VERSION = "v4.2.3"
 HELM_BASE_URL = "https://get.helm.sh"
@@ -76,47 +74,6 @@ def log(msg: str) -> None:
     print(f"[helm-index] {msg}", flush=True)
 
 
-def redact(value: str) -> str:
-    """Redact known secret values from log output."""
-    redacted = value
-    for secret in sorted(_SECRET_VALUES, key=len, reverse=True):
-        if secret:
-            redacted = redacted.replace(secret, "***")
-    return redacted
-
-
-def run_cmd(cmd: str, check: bool = True, capture: bool = False) -> subprocess.CompletedProcess:
-    """Run a shell command."""
-    log(f"Running: {redact(cmd)}")
-    return subprocess.run(cmd, shell=True, check=check, capture_output=capture, text=True)
-
-
-def run_cmd_output(cmd: str) -> str:
-    """Run a command and return its output."""
-    result = subprocess.run(cmd, shell=True, capture_output=True, text=True, check=True)
-    return result.stdout.strip()
-
-
-def register_secret(secret: str) -> None:
-    """Register a secret value for masking via the runnerlib secrets socket."""
-    if secret:
-        _SECRET_VALUES.add(secret)
-
-    socket_path = os.environ.get('REACTORCIDE_SECRETS_SOCKET')
-    if not socket_path or not secret:
-        return
-    try:
-        sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-        sock.settimeout(5.0)
-        sock.connect(socket_path)
-        msg = json.dumps({'action': 'register', 'secrets': [secret]}).encode('utf-8')
-        sock.send(struct.pack('!I', len(msg)))
-        sock.send(msg)
-        sock.close()
-    except Exception as e:
-        log(f"ERROR: Failed to register secret for masking: {e}")
-
-
 def install_helm() -> None:
     """Download, checksum-verify, and install the pinned helm version."""
     if shutil.which("helm"):
@@ -158,61 +115,61 @@ def install_helm() -> None:
         log(f"Installed helm {HELM_VERSION} ({plat}) to {install_dir / binary_name}")
 
 
-def read_config() -> dict:
-    """Read job config from environment variables."""
-    return {
-        'code_dir': os.environ.get('REACTORCIDE_CODE_DIR', '/job/src'),
-        'ref': os.environ.get('REACTORCIDE_SHA') or os.environ.get('REACTORCIDE_HEAD_REF', 'main'),
-        'github_pat': os.environ.get('GITHUB_PAT', ''),
-        'charts_repo': os.environ.get('CHARTS_REPO', ''),
-        'charts_pages_url': os.environ.get('CHARTS_PAGES_URL', ''),
-    }
+def update_index(check_only: bool) -> int:
+    code_dir = Path(os.environ.get("REACTORCIDE_CODE_DIR", "/job/src"))
+    sha = os.environ["REACTORCIDE_SHA"]
+    pages_url = os.environ.get("CHARTS_PAGES_URL", "https://catalystcommunity.github.io/charts")
 
+    def git_output(*args: str) -> str:
+        return subprocess.check_output(["git", *args], cwd=code_dir, text=True).strip()
 
-def authenticated_url(charts_repo: str, github_pat: str) -> str:
-    return f"https://x-access-token:{github_pat}@github.com/{charts_repo}.git"
-
-
-def update_index(config: dict) -> int:
-    code_dir = config['code_dir']
-    github_pat = config['github_pat']
-    charts_repo = config['charts_repo']
-    charts_pages_url = config['charts_pages_url']
+    if git_output("rev-parse", "HEAD") != sha:
+        raise RuntimeError("The checkout differs from the evaluated revision")
+    for flags in ([], ["--push"]):
+        if git_output("remote", "get-url", *flags, "--all", "origin") != REPO_URL:
+            raise RuntimeError("Expected the charts repository on VCSStar")
+    if os.environ.get("REACTORCIDE_CI_SOURCE_URL") != REPO_URL:
+        raise RuntimeError("Expected trusted CI from charts on VCSStar")
 
     install_helm()
+    with tempfile.TemporaryDirectory() as tmp:
+        target = Path(tmp)
+        for package in code_dir.glob("*.tgz"):
+            shutil.copyfile(package, target / package.name)
+        subprocess.run(["helm", "repo", "index", ".", "--url", pages_url], cwd=target, check=True)
+        if check_only:
+            log("Built the chart index")
+            return 0
+        if os.environ.get("REACTORCIDE_EVENT_TYPE") != "push" or os.environ.get("REACTORCIDE_BRANCH") != "main":
+            raise RuntimeError("Publishing the chart index requires a push to main")
+        if git_output("ls-remote", "--refs", "origin", "refs/heads/main").split() != [sha, "refs/heads/main"]:
+            raise RuntimeError("VCSStar main moved since this push")
+        shutil.copyfile(target / "index.yaml", code_dir / "index.yaml")
 
-    register_secret(github_pat)
-    remote_url = authenticated_url(charts_repo, github_pat)
-
-    if not (Path(code_dir) / ".git").exists():
-        log(f"Cloning {charts_repo} into {code_dir}")
-        run_cmd(f"git clone {remote_url} {code_dir}")
-
-    os.chdir(code_dir)
-    log(f"Checking out {config['ref']}")
-    run_cmd(f"git checkout {config['ref']}")
-
-    log(f"Running helm repo index (url={charts_pages_url})")
-    run_cmd(f"helm repo index . --url {charts_pages_url}")
-
-    run_cmd('git config user.name "catalystcommunityci"')
-    run_cmd('git config user.email "ci@catalystcommunity.org"')
-    run_cmd("git add index.yaml")
-
-    diff = run_cmd("git diff --cached --quiet", check=False)
+    git_output("add", "--", "index.yaml")
+    diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=code_dir)
     if diff.returncode == 0:
-        log("index.yaml already up to date")
+        log("index.yaml is current")
         return 0
-
-    run_cmd('git commit -m "ci: Automation - update helm chart index"')
-    run_cmd(f"git push {remote_url} HEAD:main")
+    if diff.returncode != 1:
+        diff.check_returncode()
+    git_output("-c", "user.name=catalystcommunityci", "-c", "user.email=ci@catalystcommunity.org",
+               "commit", "-m", "ci: Automation - update helm chart index", "--", "index.yaml")
+    if not os.environ.get("VCSSTAR_GIT_TOKEN"):
+        raise RuntimeError("Missing the charts repository writer")
+    helper = """!f() { if test "$1" = get; then printf 'username=git\\npassword=%s\\n' "$VCSSTAR_GIT_TOKEN"; fi; }; f"""
+    git_output("-c", "credential.helper=", "-c", "credential.useHttpPath=true",
+               "-c", f"credential.{REPO_URL}.helper={helper}", "-c", "http.followRedirects=false",
+               "push", "origin", "HEAD:refs/heads/main")
     return 0
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
     try:
-        config = read_config()
-        return update_index(config)
+        return update_index(args.check)
     except subprocess.CalledProcessError as e:
         log(f"Command failed with exit code {e.returncode}")
         if e.stderr:

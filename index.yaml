@@ -3,7 +3,7 @@ entries:
   aws-ecr-creds:
   - apiVersion: v1
     appVersion: 1.0.0
-    created: "2026-12-12T22:57:15.093399558Z"
+    created: "2026-12-16T04:11:57.222219645Z"
     description: maintain AWS ECR credentials in most namespaces
     digest: f517814a50a2549d87a277aee5b17035bc9510047c08457f8026102650e74182
     keywords:
@@ -21,7 +21,7 @@ entries:
     version: 1.0.3
   - apiVersion: v1
     appVersion: 1.0.0
-    created: "2026-12-12T22:57:15.091992113Z"
+    created: "2026-12-16T04:11:57.219274099Z"
     description: maintain AWS ECR credentials in most namespaces
     digest: 1e49fce25d458a58199540a15b179336c0c3b4a369fab3edc6c06438489607ac
     keywords:
@@ -39,7 +39,7 @@ entries:
     version: 1.0.2
   - apiVersion: v1
     appVersion: 1.0.0
-    created: "2026-12-12T22:57:15.09064046Z"
+    created: "2026-12-16T04:11:57.214190683Z"
     description: maintain AWS ECR credentials in most namespaces
     digest: 67d0af9400e9fa40de52553db0bdd1624a38ba35e4206fe2b0027e63f4b886f3
     keywords:
@@ -57,7 +57,7 @@ entries:
     version: 1.0.1
   - apiVersion: v1
     appVersion: 1.0.0
-    created: "2026-12-12T22:57:15.08937996Z"
+    created: "2026-12-16T04:11:57.212264015Z"
     description: maintain AWS ECR credentials in most namespaces
     digest: dc6dea4dd39de2d51d46ff21afea89d27b6cfe5c165f3e947a2300b1de732a46
     keywords:
@@ -76,7 +76,7 @@ entries:
   cockroachdb:
   - apiVersion: v1
     appVersion: 22.1.0
-    created: "2026-12-12T22:57:15.100443817Z"
+    created: "2026-12-16T04:11:57.233404965Z"
     description: CockroachDB is a scalable, survivable, strongly-consistent SQL database.
     digest: c65be14b3ecb023d6ce88e2345a7be423dc13f05e58f22ff7eeae6d7a61c6494
     home: https://www.cockroachlabs.com
@@ -92,8 +92,27 @@ entries:
     version: 8.0.1
   corndogs:
   - apiVersion: v2
+    appVersion: 0.8.4
+    created: "2026-12-16T04:11:57.49414162Z"
+    dependencies:
+    - condition: postgresql.enabled
+      name: postgresql
+      repository: https://charts.bitnami.com/bitnami/
+      version: ~12.1.6
+    description: A Helm chart for corndogs, the cloud-native task-state service
+    digest: 3c4a6e4fadb8d265eef61813113e74291ed14086c458738cd1c208f2324b4323
+    keywords:
+    - corndogs
+    - task-queue
+    - task-state
+    name: corndogs
+    type: application
+    urls:
+    - https://catalystcommunity.github.io/charts/corndogs-0.6.4.tgz
+    version: 0.6.4
+  - apiVersion: v2
     appVersion: 0.8.3
-    created: "2026-12-12T22:57:15.304771267Z"
+    created: "2026-12-16T04:11:57.471561444Z"
     dependencies:
     - condition: postgresql.enabled
       name: postgresql
@@ -112,7 +131,7 @@ entries:
     version: 0.6.3
   - apiVersion: v2
     appVersion: 0.8.2
-    created: "2026-12-12T22:57:15.280583036Z"
+    created: "2026-12-16T04:11:57.453070157Z"
     dependencies:
     - condition: postgresql.enabled
       name: postgresql
@@ -131,7 +150,7 @@ entries:
     version: 0.6.2
   - apiVersion: v2
     appVersion: 0.8.1
-    created: "2026-12-12T22:57:15.259529587Z"
+    created: "2026-12-16T04:11:57.43241381Z"
     dependencies:
     - condition: postgresql.enabled
       name: postgresql
@@ -150,7 +169,7 @@ entries:
     version: 0.6.1
   - apiVersion: v2
     appVersion: 0.8.0
-    created: "2026-12-12T22:57:15.233991178Z"
+    created: "2026-12-16T04:11:57.410172072Z"
     dependencies:
     - condition: postgresql.enabled
       name: postgresql
@@ -169,7 +188,7 @@ entries:
     version: 0.6.0
   - apiVersion: v2
     appVersion: 0.7.6
-    created: "2026-12-12T22:57:15.212899645Z"
+    created: "2026-12-16T04:11:57.388945448Z"
     dependencies:
     - condition: postgresql.enabled
       name: postgresql
@@ -188,7 +207,7 @@ entries:
     version: 0.5.7
   - apiVersion: v2
     appVersion: 0.7.5
-    created: "2026-12-12T22:57:15.198124834Z"
+    created: "2026-12-16T04:11:57.366931279Z"
     dependencies:
     - condition: postgresql.enabled
       name: postgresql
@@ -207,7 +226,7 @@ entries:
     version: 0.5.6
   - apiVersion: v2
     appVersion: 0.7.4
-    created: "2026-12-12T22:57:15.183666704Z"
+    created: "2026-12-16T04:11:57.346777477Z"
     dependencies:
     - condition: postgresql.enabled
       name: postgresql
@@ -226,7 +245,7 @@ entries:
     version: 0.5.5
   - apiVersion: v2
     appVersion: 0.7.2
-    created: "2026-12-12T22:57:15.165047159Z"
+    created: "2026-12-16T04:11:57.31594505Z"
     dependencies:
     - condition: postgresql.enabled
       name: postgresql
@@ -245,7 +264,7 @@ entries:
     version: 0.5.4
   - apiVersion: v2
     appVersion: 0.7.1
-    created: "2026-12-12T22:57:15.144391091Z"
+    created: "2026-12-16T04:11:57.299987002Z"
     dependencies:
     - condition: postgresql.enabled
       name: postgresql
@@ -264,7 +283,7 @@ entries:
     version: 0.5.3
   - apiVersion: v2
     appVersion: 0.1.10
-    created: "2026-12-12T22:57:15.116228276Z"
+    created: "2026-12-16T04:11:57.25655767Z"
     dependencies:
     - condition: postgresql.enabled
       name: postgresql
@@ -279,7 +298,7 @@ entries:
     version: 0.1.10
   - apiVersion: v2
     appVersion: 0.1.9
-    created: "2026-12-12T22:57:15.127077723Z"
+    created: "2026-12-16T04:11:57.277733936Z"
     dependencies:
     - condition: postgresql.enabled
       name: postgresql
@@ -295,7 +314,7 @@ entries:
   go-notifications:
   - apiVersion: v2
     appVersion: 1.2.1
-    created: "2026-12-12T22:57:15.896395506Z"
+    created: "2026-12-16T04:11:58.070494604Z"
     dependencies:
     - condition: cockroachdb.enabled
       name: cockroachdb
@@ -314,7 +333,7 @@ entries:
     version: 1.1.2-alpha.2
   - apiVersion: v2
     appVersion: 1.1.1
-    created: "2026-12-12T22:57:15.862113272Z"
+    created: "2026-12-16T04:11:58.02279692Z"
     dependencies:
     - condition: cockroachdb.enabled
       name: cockroachdb
@@ -333,7 +352,7 @@ entries:
     version: 1.1.2-alpha.1
   - apiVersion: v2
     appVersion: 1.1.1
-    created: "2026-12-12T22:57:15.823262895Z"
+    created: "2026-12-16T04:11:57.981957472Z"
     dependencies:
     - condition: cockroachdb.enabled
       name: cockroachdb
@@ -352,7 +371,7 @@ entries:
     version: 1.1.1
   - apiVersion: v2
     appVersion: 1.1.1
-    created: "2026-12-12T22:57:15.798724666Z"
+    created: "2026-12-16T04:11:57.938806889Z"
     dependencies:
     - condition: cockroachdb.enabled
       name: cockroachdb
@@ -371,7 +390,7 @@ entries:
     version: 1.1.1-alpha.1
   - apiVersion: v2
     appVersion: 1.1.0
-    created: "2026-12-12T22:57:15.757988276Z"
+    created: "2026-12-16T04:11:57.903861192Z"
     dependencies:
     - condition: cockroachdb.enabled
       name: cockroachdb
@@ -390,7 +409,7 @@ entries:
     version: 1.1.0
   - apiVersion: v2
     appVersion: 1.1.0
-    created: "2026-12-12T22:57:15.70961766Z"
+    created: "2026-12-16T04:11:57.856259254Z"
     dependencies:
     - condition: cockroachdb.enabled
       name: cockroachdb
@@ -409,7 +428,7 @@ entries:
     version: 1.1.0-alpha.1
   - apiVersion: v2
     appVersion: 1.0.4
-    created: "2026-12-12T22:57:15.669463911Z"
+    created: "2026-12-16T04:11:57.810637749Z"
     dependencies:
     - condition: cockroachdb.enabled
       name: cockroachdb
@@ -428,7 +447,7 @@ entries:
     version: 1.0.1-alpha.1
   - apiVersion: v2
     appVersion: 1.0.4
-    created: "2026-12-12T22:57:15.623148383Z"
+    created: "2026-12-16T04:11:57.768303696Z"
     dependencies:
     - condition: cockroachdb.enabled
       name: cockroachdb
@@ -447,7 +466,7 @@ entries:
     version: 1.0.0
   - apiVersion: v2
     appVersion: 1.0.4
-    created: "2026-12-12T22:57:15.57449407Z"
+    created: "2026-12-16T04:11:57.723692528Z"
     dependencies:
     - condition: cockroachdb.enabled
       name: cockroachdb
@@ -466,7 +485,7 @@ entries:
     version: 1.0.0-alpha.5
   - apiVersion: v2
     appVersion: 1.0.4
-    created: "2026-12-12T22:57:15.516148438Z"
+    created: "2026-12-16T04:11:57.676557042Z"
     dependencies:
     - condition: cockroachdb.enabled
       name: cockroachdb
@@ -485,7 +504,7 @@ entries:
     version: 1.0.0-alpha.4
   - apiVersion: v2
     appVersion: 1.0.2
-    created: "2026-12-12T22:57:15.456230606Z"
+    created: "2026-12-16T04:11:57.626858645Z"
     dependencies:
     - condition: cockroachdb.enabled
       name: cockroachdb
@@ -504,7 +523,7 @@ entries:
     version: 1.0.0-alpha.3
   - apiVersion: v2
     appVersion: 1.0.2
-    created: "2026-12-12T22:57:15.403049153Z"
+    created: "2026-12-16T04:11:57.586143516Z"
     dependencies:
     - condition: cockroachdb.enabled
       name: cockroachdb
@@ -523,7 +542,7 @@ entries:
     version: 1.0.0-alpha.2
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:15.349561861Z"
+    created: "2026-12-16T04:11:57.537504028Z"
     dependencies:
     - condition: cockroachdb.enabled
       name: cockroachdb
@@ -543,7 +562,7 @@ entries:
   notifo:
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-12-12T22:57:15.971431098Z"
+    created: "2026-12-16T04:11:58.166852782Z"
     dependencies:
     - condition: mongodb.enabled
       name: mongodb
@@ -562,7 +581,7 @@ entries:
     version: 1.0.0-alpha.3
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-12-12T22:57:15.942182367Z"
+    created: "2026-12-16T04:11:58.134046167Z"
     dependencies:
     - condition: mongodb.enabled
       name: mongodb
@@ -581,7 +600,7 @@ entries:
     version: 1.0.0-alpha.2
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-12-12T22:57:15.921379116Z"
+    created: "2026-12-16T04:11:58.101707331Z"
     dependencies:
     - condition: mongodb.enabled
       name: mongodb
@@ -601,7 +620,7 @@ entries:
   platform-services:
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:17.097896441Z"
+    created: "2026-12-16T04:11:59.296742945Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 7e421ece323cdbbf24655631f62d6dac22f20647f0709d11d3c514be5c5f4f43
@@ -612,7 +631,7 @@ entries:
     version: 2.3.0
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:17.074060834Z"
+    created: "2026-12-16T04:11:59.274582228Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: ca6d36c30baa650edef2629a803ef3a49feee17a68f7282e075599a64e967157
@@ -623,7 +642,7 @@ entries:
     version: 2.3.0-alpha.1
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:17.050326952Z"
+    created: "2026-12-16T04:11:59.247412802Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: e40dd020b2ac8f584617dd87f262bf2f108caae959febcd67782cc5aaddc8bc6
@@ -634,7 +653,7 @@ entries:
     version: 2.2.0
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:17.026967872Z"
+    created: "2026-12-16T04:11:59.223909629Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 0f54a8f6316b8f5e141c2cd8cf7a06a18c9a9d71672f10a7b13b99209240eb1b
@@ -645,7 +664,7 @@ entries:
     version: 2.2.0-alpha.1
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:17.008744396Z"
+    created: "2026-12-16T04:11:59.200608754Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 52b3c19e4d004f0290aea16d05ec89c656bb0a0b7426ac245f515396476fc091
@@ -656,7 +675,7 @@ entries:
     version: 2.1.1
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.989674527Z"
+    created: "2026-12-16T04:11:59.181175571Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 7bfc7bcf597e6026f9a44831f913c27d7ca177b8bf087ec46e204aa6ec3a481b
@@ -667,7 +686,7 @@ entries:
     version: 2.1.1-alpha.3
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.969939215Z"
+    created: "2026-12-16T04:11:59.163424714Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 357844fac3765d1647ea902c3a3628458bacac1adb9702ce8752013f0317d72f
@@ -678,7 +697,7 @@ entries:
     version: 2.1.1-alpha.2
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.952685664Z"
+    created: "2026-12-16T04:11:59.145211816Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 26c7cdc8d8b86bf6117acc2e25f41c99e2fa1813a09e00f994cf82d3a628af31
@@ -689,7 +708,7 @@ entries:
     version: 2.1.1-alpha.1
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.933594963Z"
+    created: "2026-12-16T04:11:59.127470627Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 3a31fd57c8cc55134918e3bd03d769b1cf8b52d05aeace0fbbd002d0723cefe7
@@ -700,7 +719,7 @@ entries:
     version: 2.1.0
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.910850275Z"
+    created: "2026-12-16T04:11:59.11092608Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 3b748dfcd539ccd5c60c62fce908df977d2ef2771023dfedec5e68aef05d4723
@@ -711,7 +730,7 @@ entries:
     version: 2.1.0-alpha.1
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.885879095Z"
+    created: "2026-12-16T04:11:59.093549514Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: d084e188f884283c4f117e1b75ed2e59260e21fa6a23f44c82c989e920a84ff3
@@ -722,7 +741,7 @@ entries:
     version: 2.0.1-alpha.1
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.862583862Z"
+    created: "2026-12-16T04:11:59.07548511Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 75659e3eea8c6a67a57575744c1577371cdcf82a5d772331fa10c90ca2953a0c
@@ -733,7 +752,7 @@ entries:
     version: 2.0.0
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.836085801Z"
+    created: "2026-12-16T04:11:59.056005798Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: c10642704e5c4b9dcc7a05ec72e3eb256663e32e5da270c71fbc649961f27781
@@ -744,7 +763,7 @@ entries:
     version: 2.0.0-alpha.5
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.810599469Z"
+    created: "2026-12-16T04:11:59.034458184Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 8b7d582e8fbcd83809eb36cc74cde25504bd371c484177cca308c7de49f13c27
@@ -755,7 +774,7 @@ entries:
     version: 2.0.0-alpha.4
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.786608053Z"
+    created: "2026-12-16T04:11:59.008267548Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: cd1c6c1ac95d9da54533956dad5be54a1a194253d40256c2822caa045ff467d9
@@ -766,7 +785,7 @@ entries:
     version: 2.0.0-alpha.3
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.769070489Z"
+    created: "2026-12-16T04:11:58.983600613Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: b5ed85b804e1ac86f74a04ab26c7c037d981d1ee15b7869625ad8dff67101357
@@ -777,7 +796,7 @@ entries:
     version: 2.0.0-alpha.2
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.749060191Z"
+    created: "2026-12-16T04:11:58.963311493Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: a8f8e6f17661003f7672661220353e64abe9616c91a57be4a2e9ba6675ec2a70
@@ -788,7 +807,7 @@ entries:
     version: 2.0.0-alpha.1
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.720577678Z"
+    created: "2026-12-16T04:11:58.941123345Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 35442d0832d6cf509b46325234d3faeaa6ab022fd39481ea5df87731d671d208
@@ -799,7 +818,7 @@ entries:
     version: 1.0.1
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.695378373Z"
+    created: "2026-12-16T04:11:58.915517747Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 9808e9a519f74a1487193a08b1f89d78ab0f7b6945a89b29370c276355023a3f
@@ -810,7 +829,7 @@ entries:
     version: 1.0.1-alpha.6
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.671374793Z"
+    created: "2026-12-16T04:11:58.893924566Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 852fbe533fe8d9b6a4bd9d257e2a61ea61a485f655bf461bbd78fb239f0b02e9
@@ -821,7 +840,7 @@ entries:
     version: 1.0.1-alpha.5
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.646800238Z"
+    created: "2026-12-16T04:11:58.866623865Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 6eb26c13139dbed870ebe7cab10d2c018f81b4036417d5dfb1b3a44451848a53
@@ -832,7 +851,7 @@ entries:
     version: 1.0.1-alpha.4
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.624609166Z"
+    created: "2026-12-16T04:11:58.845866029Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 086873996301895bc3f11b78283a81595014fd37429e7dd9499c82f8c631499a
@@ -843,7 +862,7 @@ entries:
     version: 1.0.1-alpha.3
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.603208397Z"
+    created: "2026-12-16T04:11:58.823959558Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 27f498ae744ad56c7e4a20602b71d299c0f9ee29cd4645f9f1353ce12863a12e
@@ -854,7 +873,7 @@ entries:
     version: 1.0.1-alpha.2
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.582582732Z"
+    created: "2026-12-16T04:11:58.799955761Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: cab268a3528cc671f8b886419a2e54551feef64826ae38fcffbd74c6285e8f66
@@ -865,7 +884,7 @@ entries:
     version: 1.0.1-alpha.1
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.560571936Z"
+    created: "2026-12-16T04:11:58.777010728Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 196c550330d2775397e64bf1f7c1cc75e37e8087dc2856dc2dca53a1a2a5f60f
@@ -876,7 +895,7 @@ entries:
     version: 1.0.0
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.511196599Z"
+    created: "2026-12-16T04:11:58.734689625Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: dcdb94696c486dd9580ef48297cb9ceb090ec855d0e9fef810f8ad2f90ea255b
@@ -887,7 +906,7 @@ entries:
     version: 1.0.0-alpha.43
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.489546147Z"
+    created: "2026-12-16T04:11:58.713095477Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: e250e768b1a91d03fc11d124047c678657f79373c2fc84db4426284be73bef80
@@ -898,7 +917,7 @@ entries:
     version: 1.0.0-alpha.42
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.468975639Z"
+    created: "2026-12-16T04:11:58.689513235Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 57406304ff47380543b739e381572cbbbe415d211f455ca784811ee5004245b6
@@ -909,7 +928,7 @@ entries:
     version: 1.0.0-alpha.41
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.446813331Z"
+    created: "2026-12-16T04:11:58.658710468Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 2bb5c2e04dd7f64642a7daed63130a4140955b49967afceeebe69270a497e9cd
@@ -920,7 +939,7 @@ entries:
     version: 1.0.0-alpha.40
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.41978053Z"
+    created: "2026-12-16T04:11:58.630813495Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 80b66232920ce81eea5dfb840e809bf0ac84c763ec51d92f1e845ca791078fd0
@@ -931,7 +950,7 @@ entries:
     version: 1.0.0-alpha.39
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.396690856Z"
+    created: "2026-12-16T04:11:58.603917299Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 88ea1a80150e821e5850fe9cb39eaa8769bdf7f921e9b1faee7d119b92056322
@@ -942,7 +961,7 @@ entries:
     version: 1.0.0-alpha.38
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.375530229Z"
+    created: "2026-12-16T04:11:58.586588119Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 56eab06e85610efaafd7444ef486092e9bbf89a20c67452a92891a5ce7857fe0
@@ -953,7 +972,7 @@ entries:
     version: 1.0.0-alpha.37
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.352410731Z"
+    created: "2026-12-16T04:11:58.565130481Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: c0fe86a9d3d7df551fb41e6efbe73368b942e88212f2334da8a45879fec097bc
@@ -964,7 +983,7 @@ entries:
     version: 1.0.0-alpha.36
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.335909349Z"
+    created: "2026-12-16T04:11:58.542327527Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 2ce61ea780e2807a7ca7bb49d54880f167c9519206b37e298ade9adafa510ecc
@@ -975,7 +994,7 @@ entries:
     version: 1.0.0-alpha.35
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.313942704Z"
+    created: "2026-12-16T04:11:58.519416362Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 074f01dfe223311cbfaa7d8caac949b2fb22c8d00ba10734c6398ee0a2dc090d
@@ -986,7 +1005,7 @@ entries:
     version: 1.0.0-alpha.34
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.291702568Z"
+    created: "2026-12-16T04:11:58.488199868Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: f9d1120c95ed24cb37ff9da12cfb73137bd428852636c5617a4ecfea23077a04
@@ -997,7 +1016,7 @@ entries:
     version: 1.0.0-alpha.33
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.26812586Z"
+    created: "2026-12-16T04:11:58.461804444Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: ab40f3fa9108e1abcd09afbd69384266cc95b8f68fd099a61f43030945810ba3
@@ -1008,7 +1027,7 @@ entries:
     version: 1.0.0-alpha.32
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.24631735Z"
+    created: "2026-12-16T04:11:58.441656232Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 7b0f15a7c40bc55aed0bb21a802433edf2930a7f6a6a3aca83dc162e7f8929c5
@@ -1019,7 +1038,7 @@ entries:
     version: 1.0.0-alpha.31
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.223563859Z"
+    created: "2026-12-16T04:11:58.422151633Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 637e4c862d7b32359c9b640b6141a9d8fe78941ba470a3cbae0d39ebf31324d4
@@ -1030,7 +1049,7 @@ entries:
     version: 1.0.0-alpha.30
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.192932435Z"
+    created: "2026-12-16T04:11:58.401076618Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: e8f8aa57c3e9a79d7106382723f4734e6a5f9b95d1a2d7b70e6e1ef5aec7e39d
@@ -1041,7 +1060,7 @@ entries:
     version: 1.0.0-alpha.29
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.173503355Z"
+    created: "2026-12-16T04:11:58.383024436Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 44d3e6058daf5043f8d05d205a8489470d2f956149290228959d7a1ba4487083
@@ -1052,7 +1071,7 @@ entries:
     version: 1.0.0-alpha.28
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.154298762Z"
+    created: "2026-12-16T04:11:58.365541737Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: c1d0c1d66f2d48409bb95152d9e9deef3a3d845596ac14869fd897b4b967db03
@@ -1063,7 +1082,7 @@ entries:
     version: 1.0.0-alpha.27
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.131653983Z"
+    created: "2026-12-16T04:11:58.345917943Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: db12c378613c9c65c2a3573217a709ddb966868e2829c5f34507bede6b1a4ae4
@@ -1074,7 +1093,7 @@ entries:
     version: 1.0.0-alpha.26
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.11567682Z"
+    created: "2026-12-16T04:11:58.325780629Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 7acfb65317d67858ba4d2654224e9c1675de6c6c2cacfbe17a0c59d77dad3f84
@@ -1085,7 +1104,7 @@ entries:
     version: 1.0.0-alpha.25
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.103236909Z"
+    created: "2026-12-16T04:11:58.305588959Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 68507c6282978e89a5a1a15d20cbb88afe15763ac86d73e7aefbe20eaa178348
@@ -1096,7 +1115,7 @@ entries:
     version: 1.0.0-alpha.24
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.091458382Z"
+    created: "2026-12-16T04:11:58.28564373Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 353c613c8d8c657a6764152b4ac4b0500b61472b10cbee85e1fb3d66112a073f
@@ -1107,7 +1126,7 @@ entries:
     version: 1.0.0-alpha.23
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.085994812Z"
+    created: "2026-12-16T04:11:58.275837342Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 8578560c98a8f9f61ae27838e6334761873a2141b91cdb59d6169dfbc32f7b2f
@@ -1118,7 +1137,7 @@ entries:
     version: 1.0.0-alpha.22
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.077659461Z"
+    created: "2026-12-16T04:11:58.265265215Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 1255fa85e0e6f25590993f50b79e531805ce21dfe977bf89d3ae3167e9e28cc0
@@ -1129,7 +1148,7 @@ entries:
     version: 1.0.0-alpha.21
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.067314142Z"
+    created: "2026-12-16T04:11:58.256430958Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 83751b12a3c481c2eb1ed572327fd9c3440ff355c996d9c18c062cf0ba495de5
@@ -1140,7 +1159,7 @@ entries:
     version: 1.0.0-alpha.20
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.050178659Z"
+    created: "2026-12-16T04:11:58.240224513Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 7bbdfadce497d0ebc101c577825d64985390d318e7242122d05a9a216899e74a
@@ -1151,7 +1170,7 @@ entries:
     version: 1.0.0-alpha.19
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.037166076Z"
+    created: "2026-12-16T04:11:58.231317488Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: c2d82243b65a16a47a12389476b8097e63fb26ede70d007dbf550af10b1e9d2d
@@ -1162,7 +1181,7 @@ entries:
     version: 1.0.0-alpha.18
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.028676805Z"
+    created: "2026-12-16T04:11:58.22233189Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: cad2695019ea88b0d5c032bf94155b4fdf3c62831ded1bfa9e9a74765f9eecc2
@@ -1173,7 +1192,7 @@ entries:
     version: 1.0.0-alpha.17
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.016342752Z"
+    created: "2026-12-16T04:11:58.209821141Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 9d6a5ebcd5cc5459e7b33dbe3ec01f7eeba442329ffd8070afc5c8274ef7c063
@@ -1184,7 +1203,7 @@ entries:
     version: 1.0.0-alpha.16
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.01097585Z"
+    created: "2026-12-16T04:11:58.204941948Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 8963c58e0616bd2d611a1cd52d4d4eca74a5d4967cc6767a86618613d22d2dec
@@ -1195,7 +1214,7 @@ entries:
     version: 1.0.0-alpha.15
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.005420052Z"
+    created: "2026-12-16T04:11:58.199849872Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 8142ad2cc6c926cb9bf9f0356bbdf842fb3a50640fb70cf13520d20bf0d24bfc
@@ -1206,7 +1225,7 @@ entries:
     version: 1.0.0-alpha.14
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:15.999858004Z"
+    created: "2026-12-16T04:11:58.193589897Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 39e544c4e3e0e526af820233eb9fbc2fb8e173351d6448250468cb069fa7c497
@@ -1217,7 +1236,7 @@ entries:
     version: 1.0.0-alpha.13
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:15.994363231Z"
+    created: "2026-12-16T04:11:58.185362555Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 343477eb747026e849ae2ea968b59535853d09499bb38ab713b0e381d922e4b4
@@ -1228,7 +1247,7 @@ entries:
     version: 1.0.0-alpha.12
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:15.985237947Z"
+    created: "2026-12-16T04:11:58.180456192Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: c8f90579053a25b0ef9e8f5e571def67c71618d8e100ec58e3c2dc2a8f9af74d
@@ -1239,7 +1258,7 @@ entries:
     version: 1.0.0-alpha.11
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:15.98047471Z"
+    created: "2026-12-16T04:11:58.175357866Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 93589a7774cb116780745c865bf7c3fbcf12418ef1cf56e4d0e6262e03fe14af
@@ -1250,7 +1269,7 @@ entries:
     version: 1.0.0-alpha.10
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.535453071Z"
+    created: "2026-12-16T04:11:58.756870503Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: c6207acda8c7a1e076745e1a02b09554a2394cfcbb265a929712bfe321f3e853
@@ -1261,7 +1280,7 @@ entries:
     version: 1.0.0-alpha.9
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.529306521Z"
+    created: "2026-12-16T04:11:58.752518219Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 8a7df933ad999f710e62a88a810b667f7d7802ba0d8d9f135eb3817e3129a8b2
@@ -1272,7 +1291,7 @@ entries:
     version: 1.0.0-alpha.8
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.524850649Z"
+    created: "2026-12-16T04:11:58.748643886Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: b257341e63f78c1c491b13ca60df256b4982646fb0ecb45369e7e374b84a5241
@@ -1283,7 +1302,7 @@ entries:
     version: 1.0.0-alpha.7
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.520096154Z"
+    created: "2026-12-16T04:11:58.744068419Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 320cfb9782ac86303bb66e6f3acb9136dbb58ad2c615708bdc04408d7529b546
@@ -1294,7 +1313,7 @@ entries:
     version: 1.0.0-alpha.6
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.515426335Z"
+    created: "2026-12-16T04:11:58.739220852Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 978ed50c4cc4670a1ee548456d64ac5fad51034a061587b2da9187f2ce3e7846
@@ -1305,7 +1324,7 @@ entries:
     version: 1.0.0-alpha.5
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.424215243Z"
+    created: "2026-12-16T04:11:58.637660921Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: af1bd5ac68b7e304037f4976f15ad1949585b0fc8dddb84fc8f569035e07f185
@@ -1316,7 +1335,7 @@ entries:
     version: 1.0.0-alpha.4
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.197140454Z"
+    created: "2026-12-16T04:11:58.404507716Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: efd01d8e96f6536aa638bc8f2058e8521b15d33b5f26543703963d0ff684ba3f
@@ -1327,7 +1346,7 @@ entries:
     version: 1.0.0-alpha.3
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:16.056539775Z"
+    created: "2026-12-16T04:11:58.243782612Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: d2548119f41803bf2528a85cb66dd94d2712813fff18a2b1c90a2f6ce909fa47
@@ -1338,7 +1357,7 @@ entries:
     version: 1.0.0-alpha.2
   - apiVersion: v2
     appVersion: 0.0.0
-    created: "2026-12-12T22:57:15.975346668Z"
+    created: "2026-12-16T04:11:58.170190443Z"
     description: Deploys commonly used kubernetes services as argocd applications,
       along with any dependent secrets, certificates, etc.
     digest: 6b469ad66bde612d1d4b25d834379bccf1d1976e9f2192c8500d7c56c3f48703
@@ -1350,7 +1369,7 @@ entries:
   prometheus-salesforce-exporter:
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-12-12T22:57:17.101012907Z"
+    created: "2026-12-16T04:11:59.299776592Z"
     description: Helm chart for prometheus-salesforce-exporter
     digest: 937eb6020b87f6c20c508cf211c567e78744496a4c3d667b3f164f07cc56982b
     name: prometheus-salesforce-exporter
@@ -1360,7 +1379,7 @@ entries:
     version: 1.0.1
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-12-12T22:57:17.099518905Z"
+    created: "2026-12-16T04:11:59.298187905Z"
     description: Helm chart for prometheus-salesforce-exporter
     digest: 0e17dc6e7dd39e9a2fc1c9cad2388d1bb93b5a5be48ec44bcd8b3d6289679423
     name: prometheus-salesforce-exporter
@@ -1371,7 +1390,7 @@ entries:
   pysocha-site:
   - apiVersion: v2
     appVersion: 0.1.0
-    created: "2026-12-12T22:57:17.108450453Z"
+    created: "2026-12-16T04:11:59.307706155Z"
     description: Deploys a simple pysocha or other static site hosted with a caddy
       server. The caddyfile, site path, and ports/monitoring are all configurable
       for whatever image you want to use that uses caddy and a single directory site.
@@ -1384,7 +1403,7 @@ entries:
     version: 1.1.1
   - apiVersion: v2
     appVersion: 0.1.0
-    created: "2026-12-12T22:57:17.106952358Z"
+    created: "2026-12-16T04:11:59.306216709Z"
     description: Deploys a simple pysocha or other static site hosted with a caddy
       server. The caddyfile, site path, and ports/monitoring are all configurable
       for whatever image you want to use that uses caddy and a single directory site.
@@ -1397,7 +1416,7 @@ entries:
     version: 1.1.0
   - apiVersion: v2
     appVersion: 0.1.0
-    created: "2026-12-12T22:57:17.105311601Z"
+    created: "2026-12-16T04:11:59.304715923Z"
     description: Deploys a simple pysocha or other static site hosted with a caddy
       server. The caddyfile, site path, and ports/monitoring are all configurable
       for whatever image you want to use that uses caddy and a single directory site.
@@ -1410,7 +1429,7 @@ entries:
     version: 1.0.2
   - apiVersion: v2
     appVersion: 0.1.0
-    created: "2026-12-12T22:57:17.103881896Z"
+    created: "2026-12-16T04:11:59.303201736Z"
     description: Deploys a simple pysocha or other static site hosted with a caddy
       server. The caddyfile, site path, and ports/monitoring are all configurable
       for whatever image you want to use that uses caddy and a single directory site.
@@ -1423,7 +1442,7 @@ entries:
     version: 1.0.1
   - apiVersion: v2
     appVersion: 0.1.0
-    created: "2026-12-12T22:57:17.102478689Z"
+    created: "2026-12-16T04:11:59.301217082Z"
     description: Deploys a simple pysocha or other static site hosted with a caddy
       server. The caddyfile, site path, and ports/monitoring are all configurable
       for whatever image you want to use that uses caddy and a single directory site.
@@ -1437,7 +1456,7 @@ entries:
   tallyowl:
   - apiVersion: v2
     appVersion: 0.5.2
-    created: "2026-12-12T22:57:17.18708811Z"
+    created: "2026-12-16T04:11:59.383896939Z"
     description: The TallyOwl head, query service, storage, and controller.
     digest: b218c90129a2ddf806c5cb3b0c0b94f5fde105d8f56694d31a09da9a614e39a6
     name: tallyowl
@@ -1447,7 +1466,7 @@ entries:
     version: 0.5.2
   - apiVersion: v2
     appVersion: 0.5.1
-    created: "2026-12-12T22:57:17.178660578Z"
+    created: "2026-12-16T04:11:59.375221479Z"
     description: The TallyOwl head, query service, storage, and controller.
     digest: 04a2aad53a52e3f2a214fda4a4a83e8d0f1941df033a434c1685fe1a94490267
     name: tallyowl
@@ -1457,7 +1476,7 @@ entries:
     version: 0.5.1
   - apiVersion: v2
     appVersion: 0.5.0
-    created: "2026-12-12T22:57:17.1685736Z"
+    created: "2026-12-16T04:11:59.365697798Z"
     description: The TallyOwl head, query service, storage, and controller.
     digest: a22f36b2ab0865418942851b5f0396cfb83f464502e30357c3e3e7ba816f7ab5
     name: tallyowl
@@ -1467,7 +1486,7 @@ entries:
     version: 0.5.0
   - apiVersion: v2
     appVersion: 0.4.1
-    created: "2026-12-12T22:57:17.157799575Z"
+    created: "2026-12-16T04:11:59.355115685Z"
     description: The TallyOwl head, query service, storage, and controller.
     digest: 4a3c826f0dd8200f1488bad6492df7c94403d616ffa0d3e702ec477a2918132f
     name: tallyowl
@@ -1477,7 +1496,7 @@ entries:
     version: 0.4.1
   - apiVersion: v2
     appVersion: 0.4.0
-    created: "2026-12-12T22:57:17.150247117Z"
+    created: "2026-12-16T04:11:59.347821114Z"
     description: The TallyOwl head, query service, storage, and controller.
     digest: c6eb6959daa6a97491b2a6e398a4b31b624803b8ba25c58d3951772c50d4be58
     name: tallyowl
@@ -1487,7 +1506,7 @@ entries:
     version: 0.4.0
   - apiVersion: v2
     appVersion: 0.3.2
-    created: "2026-12-12T22:57:17.142900899Z"
+    created: "2026-12-16T04:11:59.341061753Z"
     description: The TallyOwl head, query service, storage, and controller.
     digest: 789314fb3356890380b7da9b784d1bcea475c515ce7dd3e9f68069132c499901
     name: tallyowl
@@ -1497,7 +1516,7 @@ entries:
     version: 0.3.2
   - apiVersion: v2
     appVersion: 0.3.1
-    created: "2026-12-12T22:57:17.135922655Z"
+    created: "2026-12-16T04:11:59.333905151Z"
     description: The TallyOwl head, query service, storage, and controller.
     digest: 0a1575c67dbfc8f8ca4778b5bda76c24820f212b97e508fb9abbf9a339e484ff
     name: tallyowl
@@ -1507,7 +1526,7 @@ entries:
     version: 0.3.1
   - apiVersion: v2
     appVersion: 0.3.0
-    created: "2026-12-12T22:57:17.124157285Z"
+    created: "2026-12-16T04:11:59.323416248Z"
     description: The TallyOwl head, query service, storage, and controller.
     digest: 2ba7b15b0abb33e88fa11eb830a58d7ab3408e74f5e05454064c704d27afccfd
     name: tallyowl
@@ -1517,7 +1536,7 @@ entries:
     version: 0.3.0
   - apiVersion: v2
     appVersion: 0.2.1
-    created: "2026-12-12T22:57:17.116635541Z"
+    created: "2026-12-16T04:11:59.316122078Z"
     description: The TallyOwl head, query service, storage, and controller.
     digest: 1d5dcc39ba8f9a74bdfdeb6bbdda650a9f5020bfa5d7e1c8adcde1b8f8568811
     name: tallyowl
@@ -1527,7 +1546,7 @@ entries:
     version: 0.2.1
   - apiVersion: v2
     appVersion: 0.2.0
-    created: "2026-12-12T22:57:17.112608573Z"
+    created: "2026-12-16T04:11:59.312018623Z"
     description: The TallyOwl head, query service, storage, and controller.
     digest: d0b009d3436b1ca52a724a0d38010410dd7adc6dd8434313836819816eb021b8
     name: tallyowl
@@ -1538,7 +1557,7 @@ entries:
   tallyowl-collector:
   - apiVersion: v2
     appVersion: 0.5.2
-    created: "2026-12-12T22:57:17.26294538Z"
+    created: "2026-12-16T04:11:59.442493184Z"
     description: TallyOwl collector intake, forwarder, and compatibility receiver.
     digest: 65dc24611d9aa25cf040f97100c71176cd20f489dfc17080aafedf6fd6cfc25f
     name: tallyowl-collector
@@ -1548,7 +1567,7 @@ entries:
     version: 0.5.2
   - apiVersion: v2
     appVersion: 0.5.1
-    created: "2026-12-12T22:57:17.253358555Z"
+    created: "2026-12-16T04:11:59.435258864Z"
     description: TallyOwl collector intake, forwarder, and compatibility receiver.
     digest: ea83435fec6b71fafb4ac49d87f1000484cd3ed510b87247917ef59cfd1a2e47
     name: tallyowl-collector
@@ -1558,7 +1577,7 @@ entries:
     version: 0.5.1
   - apiVersion: v2
     appVersion: 0.5.0
-    created: "2026-12-12T22:57:17.244732116Z"
+    created: "2026-12-16T04:11:59.427522812Z"
     description: TallyOwl collector intake, forwarder, and compatibility receiver.
     digest: 7ae6b3677ee4cc4d1fdadc29171b7275cb2632c34a0c18b7e871e46ae1a267e8
     name: tallyowl-collector
@@ -1568,7 +1587,7 @@ entries:
     version: 0.5.0
   - apiVersion: v2
     appVersion: 0.4.1
-    created: "2026-12-12T22:57:17.238495286Z"
+    created: "2026-12-16T04:11:59.42215996Z"
     description: TallyOwl collector intake, forwarder, and compatibility receiver.
     digest: 3bd58b5bad5f906c396f361943cb853c6299bb841df45a6c432de5639dbffb68
     name: tallyowl-collector
@@ -1578,7 +1597,7 @@ entries:
     version: 0.4.1
   - apiVersion: v2
     appVersion: 0.4.0
-    created: "2026-12-12T22:57:17.230535914Z"
+    created: "2026-12-16T04:11:59.41670724Z"
     description: TallyOwl collector intake, forwarder, and compatibility receiver.
     digest: 4ceb5fe0f67ac62eb8c9ad58704d4979c34a1575a677cd41c331420881dec2b8
     name: tallyowl-collector
@@ -1588,7 +1607,7 @@ entries:
     version: 0.4.0
   - apiVersion: v2
     appVersion: 0.3.2
-    created: "2026-12-12T22:57:17.223000546Z"
+    created: "2026-12-16T04:11:59.411584676Z"
     description: TallyOwl collector intake, forwarder, and compatibility receiver.
     digest: 25170c13719638b97502d8931b36fcc88a46533b2cd153636576e315645534b6
     name: tallyowl-collector
@@ -1598,7 +1617,7 @@ entries:
     version: 0.3.2
   - apiVersion: v2
     appVersion: 0.3.1
-    created: "2026-12-12T22:57:17.214161719Z"
+    created: "2026-12-16T04:11:59.405995178Z"
     description: TallyOwl collector intake, forwarder, and compatibility receiver.
     digest: 12fbb52b2788477e1a168da80de7e680600e6d6f0984b67d0124fa5903cebcc6
     name: tallyowl-collector
@@ -1608,7 +1627,7 @@ entries:
     version: 0.3.1
   - apiVersion: v2
     appVersion: 0.3.0
-    created: "2026-12-12T22:57:17.204003038Z"
+    created: "2026-12-16T04:11:59.397860195Z"
     description: TallyOwl collector intake, forwarder, and compatibility receiver.
     digest: 9037271f1e5b3b3db8f8457a1551fdfb45b323303bbb7923fee30ad81a9d3db1
     name: tallyowl-collector
@@ -1618,7 +1637,7 @@ entries:
     version: 0.3.0
   - apiVersion: v2
     appVersion: 0.2.1
-    created: "2026-12-12T22:57:17.195029419Z"
+    created: "2026-12-16T04:11:59.392755846Z"
     description: TallyOwl collector intake, forwarder, and compatibility receiver.
     digest: 141f9074e979f83aa68e672f265a5c517b7daf37ba6643f477c23f9d8f8f4b53
     name: tallyowl-collector
@@ -1628,7 +1647,7 @@ entries:
     version: 0.2.1
   - apiVersion: v2
     appVersion: 0.2.0
-    created: "2026-12-12T22:57:17.191169682Z"
+    created: "2026-12-16T04:11:59.38828634Z"
     description: TallyOwl collector intake, forwarder, and compatibility receiver.
     digest: 5bb45b37cf2284c53ef47614340c4186cb6c92671d8717bc014533d62afafb25
     name: tallyowl-collector
@@ -1638,7 +1657,7 @@ entries:
     version: 0.2.0
   typesense:
   - apiVersion: v2
-    created: "2026-12-12T22:57:17.268015269Z"
+    created: "2026-12-16T04:11:59.446506941Z"
     description: Typesense is an open source, typo tolerant search engine that delivers
       fast and relevant results out-of-the-box.
     digest: a26c2f7e0f8e3e1efe979c6d1796a335b44eaa1654772da6d1d210271a2ab7cd
@@ -1656,7 +1675,7 @@ entries:
     - https://catalystcommunity.github.io/charts/typesense-1.0.0.tgz
     version: 1.0.0
   - apiVersion: v2
-    created: "2026-12-12T22:57:17.265569641Z"
+    created: "2026-12-16T04:11:59.444574347Z"
     description: Typesense is an open source, typo tolerant search engine that delivers
       fast and relevant results out-of-the-box.
     digest: d04ed72dc904fc52371defd70e43a096901b77df897d81ddf82933f4a7a01b43
@@ -1673,4 +1692,4 @@ entries:
     urls:
     - https://catalystcommunity.github.io/charts/typesense-1.0.0-alpha.1.tgz
     version: 1.0.0-alpha.1
-generated: "2026-12-12T22:57:15.087631468Z"
+generated: "2026-12-16T04:11:57.209245275Z"
